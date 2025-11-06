@@ -1,0 +1,55 @@
+# Kafka Topic Configuration
+topics:
+  stocks:
+    name: "groww-stocks-data"
+    partitions: 3
+    replication_factor: 1
+    config:
+      retention.ms: 604800000  # 7 days
+      compression.type: "gzip"
+      
+  orders:
+    name: "groww-orders-data"
+    partitions: 3
+    replication_factor: 1
+    config:
+      retention.ms: 2592000000  # 30 days
+      compression.type: "gzip"
+      
+  positions:
+    name: "groww-positions-data"
+    partitions: 2
+    replication_factor: 1
+    config:
+      retention.ms: 2592000000  # 30 days
+      compression.type: "gzip"
+
+# Kafka Producer Configuration
+producer:
+  batch_size: 16384
+  linger_ms: 10
+  compression_type: "gzip"
+  acks: "all"
+  max_retries: 3
+  retry_backoff_ms: 100
+
+# Kafka Consumer Configuration
+consumer:
+  auto_offset_reset: "latest"
+  enable_auto_commit: true
+  auto_commit_interval_ms: 1000
+  session_timeout_ms: 30000
+  max_poll_records: 500
+
+# Data Collection Configuration
+data_collection:
+  interval_seconds: 1
+  batch_size: 100
+  max_retries: 3
+  retry_delay_seconds: 5
+
+# Logging Configuration
+logging:
+  level: "INFO"
+  format: "json"
+  file: "/app/logs/groww-ingestor.log"

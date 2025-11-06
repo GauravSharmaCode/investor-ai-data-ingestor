@@ -1,0 +1,16 @@
+# Kafka client
+kafka-python==2.0.2
+confluent-kafka==2.3.0
+
+# Configuration and logging
+python-dotenv==1.0.0
+structlog==23.2.0
+pydantic==2.10.2
+
+# Data processing and utilities
+schedule==1.2.0
+requests==2.31.0
+tenacity==8.2.3
+
+# Async support
+aiofiles==23.2.0
